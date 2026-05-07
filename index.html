@@ -1,543 +1,903 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Legend Dance Academy – Thane's Premier Dance Studio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400&family=Syne:wght@700;800&display=swap" rel="stylesheet">
-  <!-- AOS Animation Library added for extra scroll magic -->
-  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>Legend Dance Academy | Thane's Premier Dance Studio</title>
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Clash+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   <style>
-    :root {
-      --gold: #FFD700;
-      --gold2: #FFA500;
-      --deep: #0a0a0a;
-      --dark: #111111;
-      --card: #161616;
-      --text: #f0ede8;
-      --muted: #8a8680;
-      --accent: #ff3c3c;
-      --glow: rgba(255, 215, 0, 0.5);
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
     }
 
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html { scroll-behavior: smooth; }
+    :root {
+      --bg-primary: #020105;
+      --bg-secondary: #0a0815;
+      --bg-card: #110e1c;
+      --bg-card-hover: #1a1630;
+      --gold: #FFD966;
+      --gold-dark: #E6B422;
+      --gold-glow: rgba(255, 217, 102, 0.15);
+      --text-white: #FFFFFF;
+      --text-offwhite: #F0EDE8;
+      --text-muted: #A2A0B0;
+      --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
 
     body {
-      background: var(--deep);
-      color: var(--text);
-      font-family: 'DM Sans', sans-serif;
-      font-weight: 300;
+      background: var(--bg-primary);
+      color: var(--text-offwhite);
+      font-family: 'Inter', sans-serif;
       overflow-x: hidden;
-      cursor: none;
+      scroll-behavior: smooth;
     }
 
-    /* Enhanced Custom Cursor */
-    .cursor {
-      width: 12px; height: 12px;
-      background: var(--gold);
-      border-radius: 50%;
-      position: fixed;
-      top: 0; left: 0;
-      pointer-events: none;
-      z-index: 9999;
-      transform: translate(-50%, -50%);
-      transition: transform 0.08s, width 0.2s, height 0.2s, background 0.2s;
-      box-shadow: 0 0 8px rgba(255,215,0,0.6);
-    }
-    .cursor-ring {
-      width: 36px; height: 36px;
-      border: 1.5px solid var(--gold);
-      border-radius: 50%;
-      position: fixed;
-      top: 0; left: 0;
-      pointer-events: none;
-      z-index: 9998;
-      transform: translate(-50%, -50%);
-      transition: transform 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1), width 0.25s, height 0.25s, border-color 0.2s;
-      opacity: 0.8;
+    /* Typography */
+    h1, h2, h3, .logo, .nav-links a, .btn {
+      font-family: 'Clash Display', 'Inter', sans-serif;
     }
 
-    /* Noise Overlay - refined */
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
-      pointer-events: none;
-      z-index: 9990;
-      opacity: 0.3;
+    .section-title {
+      font-size: clamp(2.2rem, 8vw, 4rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin-bottom: 1rem;
     }
 
-    /* Modern Nav */
+    .section-subtitle {
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      display: inline-block;
+    }
+
+    /* Navbar - mobile first */
     nav {
-      position: fixed; top: 0; left: 0; right: 0;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       z-index: 1000;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 24px 60px;
-      background: transparent;
-      transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      background: rgba(2, 1, 5, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 217, 102, 0.1);
+      transition: var(--transition);
     }
+
     nav.scrolled {
-      background: rgba(10,10,10,0.95);
-      padding: 18px 60px;
-      backdrop-filter: blur(20px);
-      border-bottom: 1px solid rgba(255,215,0,0.2);
+      padding: 0.75rem 1.5rem;
+      background: rgba(2, 1, 5, 0.98);
       box-shadow: 0 10px 30px rgba(0,0,0,0.3);
     }
-    .nav-logo {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 2rem;
-      letter-spacing: 3px;
-      background: linear-gradient(135deg, var(--gold), var(--gold2));
+
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
       -webkit-background-clip: text;
       background-clip: text;
-      -webkit-text-fill-color: transparent;
-      transition: transform 0.3s;
+      color: transparent;
+      letter-spacing: -0.5px;
     }
-    .nav-logo:hover { transform: scale(1.02); }
-    .nav-links { display: flex; gap: 40px; list-style: none; }
-    .nav-links a {
-      color: var(--muted);
+
+    .nav-links {
+      display: none;
+    }
+
+    .menu-btn {
+      background: none;
+      border: none;
+      color: var(--gold);
+      font-size: 1.8rem;
+      cursor: pointer;
+      z-index: 1001;
+    }
+
+    /* Mobile Menu */
+    .mobile-menu {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 80%;
+      max-width: 320px;
+      height: 100vh;
+      background: rgba(8, 6, 18, 0.98);
+      backdrop-filter: blur(20px);
+      z-index: 2000;
+      padding: 5rem 2rem;
+      transition: 0.4s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      border-left: 1px solid rgba(255, 217, 102, 0.2);
+    }
+
+    .mobile-menu.open {
+      right: 0;
+    }
+
+    .mobile-menu a {
+      color: var(--text-offwhite);
       text-decoration: none;
-      font-size: 0.8rem;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      transition: all 0.3s;
-      position: relative;
+      font-size: 1.4rem;
+      font-weight: 500;
+      transition: var(--transition);
+      font-family: 'Clash Display', sans-serif;
     }
-    .nav-links a::after {
-      content: '';
+
+    .mobile-menu a:hover {
+      color: var(--gold);
+      transform: translateX(8px);
+    }
+
+    .close-menu {
       position: absolute;
-      bottom: -5px; left: 0;
-      width: 0%; height: 2px;
-      background: var(--gold);
-      transition: width 0.3s;
+      top: 1rem;
+      right: 1.5rem;
+      background: none;
+      border: none;
+      color: var(--gold);
+      font-size: 2rem;
+      cursor: pointer;
     }
-    .nav-links a:hover::after { width: 100%; }
-    .nav-links a:hover { color: var(--gold); }
-    .nav-cta {
-      background: var(--gold);
-      color: var(--deep) !important;
-      padding: 10px 24px !important;
-      border-radius: 2px;
-      font-weight: 500 !important;
-      letter-spacing: 1.5px !important;
-      transition: all 0.3s !important;
+
+    /* Buttons */
+    .btn-primary {
+      background: linear-gradient(95deg, var(--gold), var(--gold-dark));
+      color: #020105;
+      padding: 12px 28px;
+      border-radius: 40px;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-block;
+      transition: var(--transition);
+      border: none;
+      font-size: 0.9rem;
+      letter-spacing: 0.5px;
+      box-shadow: 0 5px 15px rgba(255, 217, 102, 0.2);
     }
-    .nav-cta::after { display: none; }
-    .nav-cta:hover { background: #fff; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(255,215,0,0.3); }
 
-    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; z-index: 1001; }
-    .hamburger span { width: 28px; height: 2px; background: var(--gold); transition: all 0.3s; }
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 25px rgba(255, 217, 102, 0.3);
+    }
 
-    /* HERO – enhanced lighting + gradient motion */
-    #hero {
+    .btn-outline {
+      border: 1.5px solid var(--gold);
+      background: transparent;
+      color: var(--gold);
+      padding: 12px 28px;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: var(--transition);
+      display: inline-block;
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 217, 102, 0.1);
+      transform: translateY(-2px);
+    }
+
+    /* Hero Section */
+    .hero {
       min-height: 100vh;
-      display: flex; align-items: center;
+      display: flex;
+      align-items: center;
+      padding: 6rem 1.5rem 3rem;
       position: relative;
       overflow: hidden;
-      background: var(--deep);
     }
+
     .hero-bg {
-      position: absolute; inset: 0;
-      background: radial-gradient(ellipse 70% 50% at 40% 50%, rgba(255,165,0,0.1) 0%, transparent 70%),
-                  radial-gradient(ellipse 40% 40% at 80% 70%, rgba(255,60,60,0.05) 0%, transparent 60%);
-      animation: pulseGlow 8s infinite alternate;
-    }
-    @keyframes pulseGlow {
-      0% { opacity: 0.6; }
-      100% { opacity: 1; }
-    }
-    .hero-grid {
-      position: absolute; inset: 0;
-      background-image: linear-gradient(rgba(255,215,0,0.05) 1px, transparent 1px),
-                        linear-gradient(90deg, rgba(255,215,0,0.05) 1px, transparent 1px);
-      background-size: 55px 55px;
-      mask-image: radial-gradient(ellipse 75% 75% at center, black 30%, transparent 90%);
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 50% at 30% 40%, rgba(255, 217, 102, 0.08), transparent 70%);
+      pointer-events: none;
     }
 
     .hero-content {
       position: relative;
       z-index: 2;
-      padding: 0 60px;
-      max-width: 1400px;
-      width: 100%;
+      max-width: 1200px;
       margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      align-items: center;
-      gap: 80px;
-      padding-top: 80px;
+      width: 100%;
     }
-    .hero-tag {
-      display: inline-flex; align-items: center; gap: 10px;
-      font-size: 0.72rem;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 24px;
-      animation: fadeSlideUp 0.8s 0.2s forwards;
-      opacity: 0;
-    }
-    .hero-title {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(5rem, 10vw, 9.5rem);
-      line-height: 0.9;
-      letter-spacing: 2px;
-      animation: fadeSlideUp 0.9s 0.3s forwards;
-      opacity: 0;
-    }
-    .hero-desc {
-      font-size: 1.05rem;
-      color: var(--muted);
-      line-height: 1.8;
-      max-width: 440px;
-      margin-top: 28px;
-      animation: fadeSlideUp 0.9s 0.5s forwards;
-      opacity: 0;
-    }
-    .hero-actions {
-      display: flex; gap: 20px; align-items: center;
-      margin-top: 44px;
-      animation: fadeSlideUp 0.9s 0.7s forwards;
-      opacity: 0;
-    }
-    .btn-primary {
-      background: linear-gradient(135deg, var(--gold), var(--gold2));
-      color: var(--deep);
-      padding: 16px 40px;
-      font-weight: 500;
-      font-size: 0.85rem;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      border: none;
-      cursor: pointer;
-      text-decoration: none;
+
+    .hero-badge {
+      background: rgba(255, 217, 102, 0.12);
+      backdrop-filter: blur(4px);
+      padding: 0.4rem 1rem;
+      border-radius: 40px;
       display: inline-block;
-      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
-      transition: all 0.3s;
-      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      border: 1px solid rgba(255, 217, 102, 0.2);
     }
-    .btn-primary:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 15px 30px rgba(255,215,0,0.35);
-      filter: brightness(1.05);
-    }
-    .hero-visual {
-      position: relative;
-      animation: fadeInRight 1s 0.3s forwards;
-      opacity: 0;
-    }
-    .hero-card {
-      background: rgba(22,22,22,0.7);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255,215,0,0.2);
-      padding: 40px;
-      position: relative;
-      transition: transform 0.3s, box-shadow 0.3s;
-    }
-    .hero-card:hover {
-      transform: translateY(-8px);
-      box-shadow: 0 20px 35px rgba(0,0,0,0.4);
-      border-color: rgba(255,215,0,0.4);
-    }
-    /* count-up numbers */
-    .stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 3.8rem; color: var(--gold); line-height: 1; letter-spacing: 2px; }
-    .style-tag { font-size: 0.7rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); border: 1px solid rgba(255,215,0,0.3); padding: 6px 14px; transition: all 0.2s; }
-    .style-tag:hover { background: rgba(255,215,0,0.15); transform: translateY(-2px); }
 
-    /* Ticker animation smoother */
-    .ticker { background: linear-gradient(90deg, #b8860b, var(--gold), #b8860b); color: #0a0a0a; overflow: hidden; padding: 12px 0; }
-    .ticker-inner { display: flex; white-space: nowrap; animation: ticker 24s linear infinite; }
-    .ticker-item { font-family: 'Bebas Neue', sans-serif; font-size: 1rem; letter-spacing: 4px; padding: 0 50px; font-weight: bold; }
+    .hero h1 {
+      font-size: clamp(2.8rem, 12vw, 5.5rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
 
-    /* Enhanced Cards & Reveal */
-    section, .section-full .inner { transition: all 0.4s; }
-    .class-card { transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1); }
-    .class-card:hover { transform: translateY(-8px) scale(1.01); background: #1e1e1e; }
-    .review-card { transition: all 0.3s; }
-    .review-card:hover { background: #202020; transform: scale(0.98) translateY(-3px); }
+    .hero h1 span {
+      color: var(--gold);
+    }
 
-    /* Gallery interactive emoji */
-    .gallery-item .gallery-placeholder { transition: transform 0.5s ease; }
-    .gallery-item:hover .gallery-placeholder { transform: scale(1.04); }
-    .gallery-emoji { transition: all 0.3s; }
+    .hero p {
+      font-size: 1rem;
+      color: var(--text-muted);
+      max-width: 500px;
+      margin: 1.5rem 0 2rem;
+      line-height: 1.6;
+    }
 
-    /* Floating CTA enhanced */
-    .floating-cta {
-      position: fixed; bottom: 30px; right: 30px; z-index: 900;
-      background: linear-gradient(135deg, #25D366, #128C7E);
-      color: white;
-      padding: 14px 28px;
-      font-size: 0.85rem;
-      font-weight: bold;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      text-decoration: none;
-      border-radius: 50px;
+    .hero-stats {
       display: flex;
-      align-items: center;
-      gap: 8px;
-      box-shadow: 0 8px 20px rgba(37,211,102,0.4);
-      animation: float 3s ease-in-out infinite;
-      transition: all 0.3s;
-    }
-    .floating-cta:hover { transform: scale(1.05); background: #128C7E; }
-    .floating-cta::before { content: "💬"; font-size: 1.2rem; }
-
-    /* contact form whatsapp integration */
-    .whatsapp-btn {
-      background: #25D366;
-      margin-top: 10px;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-top: 2rem;
     }
 
-    /* Keyframes */
-    @keyframes fadeSlideUp {
-      from { opacity: 0; transform: translateY(35px); }
-      to { opacity: 1; transform: translateY(0); }
+    .stat-item {
+      background: rgba(17, 14, 28, 0.7);
+      backdrop-filter: blur(8px);
+      padding: 0.8rem 1.2rem;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 217, 102, 0.15);
+      min-width: 100px;
     }
-    @keyframes fadeInRight {
-      from { opacity: 0; transform: translateX(40px); }
-      to { opacity: 1; transform: translateX(0); }
+
+    .stat-number {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--gold);
     }
-    @keyframes ticker {
+
+    .stat-label {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    /* Dance Styles Ticker */
+    .ticker-wrap {
+      background: rgba(255, 217, 102, 0.08);
+      padding: 0.8rem 0;
+      overflow: hidden;
+      border-top: 1px solid rgba(255, 217, 102, 0.1);
+      border-bottom: 1px solid rgba(255, 217, 102, 0.1);
+    }
+
+    .ticker {
+      display: flex;
+      white-space: nowrap;
+      animation: scrollTicker 25s linear infinite;
+      gap: 2rem;
+    }
+
+    .ticker span {
+      font-weight: 600;
+      letter-spacing: 1px;
+      color: var(--gold);
+      font-size: 0.85rem;
+    }
+
+    @keyframes scrollTicker {
       0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
     }
-    @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-8px); }
+
+    /* Sections */
+    section {
+      padding: 4rem 1.5rem;
+      max-width: 1280px;
+      margin: 0 auto;
     }
 
-    /* Responsive */
-    @media (max-width: 1024px) {
-      nav { padding: 20px 30px; }
-      .nav-links { display: none; }
-      .hamburger { display: flex; }
-      .hero-content { grid-template-columns: 1fr; padding: 100px 30px; gap: 40px; }
-      .hero-visual { order: -1; }
-      .about-grid { grid-template-columns: 1fr; gap: 50px; }
-      .contact-grid { grid-template-columns: 1fr; }
-      .gallery-grid { grid-template-columns: 1fr 1fr; }
-      .gallery-item { grid-column: span 1 !important; height: 180px; }
-      footer .footer-inner { grid-template-columns: 1fr 1fr; }
-    }
-    @media (max-width: 600px) {
-      .hero-actions { flex-direction: column; align-items: flex-start; width: 100%; }
-      .btn-primary { width: 100%; text-align: center; }
-    }
-
-    .mobile-menu {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.98);
-      backdrop-filter: blur(12px);
-      z-index: 999;
+    /* About */
+    .about-grid {
+      display: flex;
       flex-direction: column;
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .about-text p {
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 1rem;
+    }
+
+    .awards-list {
+      list-style: none;
+      margin-top: 1.5rem;
+    }
+
+    .awards-list li {
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .awards-list i {
+      color: var(--gold);
+      width: 24px;
+    }
+
+    .about-image {
+      background: linear-gradient(145deg, #1a1530, #0c0a18);
+      border-radius: 30px;
+      padding: 2rem;
+      text-align: center;
+      border: 1px solid rgba(255, 217, 102, 0.2);
+    }
+
+    .about-image i {
+      font-size: 5rem;
+      color: var(--gold);
+      opacity: 0.7;
+    }
+
+    /* Classes Grid */
+    .classes-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.2rem;
+      margin-top: 2rem;
+    }
+
+    .class-card {
+      background: var(--bg-card);
+      border-radius: 24px;
+      padding: 1.8rem;
+      transition: var(--transition);
+      border: 1px solid rgba(255, 217, 102, 0.08);
+    }
+
+    .class-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(255, 217, 102, 0.3);
+      background: var(--bg-card-hover);
+    }
+
+    .class-icon {
+      font-size: 2.2rem;
+      margin-bottom: 1rem;
+    }
+
+    .class-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .class-card p {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      line-height: 1.5;
+    }
+
+    .class-level {
+      display: inline-block;
+      margin-top: 1rem;
+      font-size: 0.7rem;
+      color: var(--gold);
+      background: rgba(255, 217, 102, 0.1);
+      padding: 0.2rem 0.8rem;
+      border-radius: 20px;
+    }
+
+    /* Reviews */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.2rem;
+      margin-top: 2rem;
+    }
+
+    .review-card {
+      background: var(--bg-card);
+      border-radius: 20px;
+      padding: 1.5rem;
+      border: 1px solid rgba(255, 217, 102, 0.08);
+    }
+
+    .stars i {
+      color: var(--gold);
+      font-size: 0.8rem;
+      margin-right: 2px;
+    }
+
+    .review-text {
+      margin: 1rem 0;
+      color: var(--text-muted);
+      line-height: 1.6;
+      font-size: 0.9rem;
+    }
+
+    .reviewer {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .reviewer-avatar {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      border-radius: 50%;
+      display: flex;
       align-items: center;
       justify-content: center;
-      gap: 32px;
+      font-weight: bold;
+      color: #020105;
     }
-    .mobile-menu.open { display: flex; }
-    .mobile-menu a { font-family: 'Bebas Neue', sans-serif; font-size: 2.5rem; color: #fff; text-decoration: none; transition: 0.2s; }
-    .mobile-menu a:hover { color: var(--gold); letter-spacing: 5px; }
-    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s cubic-bezier(0.2,0.9,0.4,1.1), transform 0.8s cubic-bezier(0.2,0.9,0.4,1.1); }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.8rem;
+      margin-top: 2rem;
+    }
+
+    .gallery-item {
+      background: var(--bg-card);
+      aspect-ratio: 1 / 1;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+      border: 1px solid rgba(255, 217, 102, 0.1);
+    }
+
+    .gallery-item i {
+      font-size: 2.5rem;
+      color: var(--gold);
+      opacity: 0.6;
+    }
+
+    .gallery-item:hover {
+      transform: scale(0.98);
+      border-color: var(--gold);
+    }
+
+    /* Contact & Form */
+    .contact-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .contact-info {
+      background: var(--bg-card);
+      border-radius: 28px;
+      padding: 1.8rem;
+      border: 1px solid rgba(255, 217, 102, 0.1);
+    }
+
+    .contact-item {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      align-items: center;
+    }
+
+    .contact-icon {
+      width: 44px;
+      height: 44px;
+      background: rgba(255, 217, 102, 0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+    }
+
+    .contact-form {
+      background: var(--bg-card);
+      border-radius: 28px;
+      padding: 1.8rem;
+      border: 1px solid rgba(255, 217, 102, 0.1);
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 16px;
+      background: rgba(0,0,0,0.3);
+      border: 1px solid rgba(255, 217, 102, 0.2);
+      border-radius: 16px;
+      color: white;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .whatsapp-btn {
+      background: #25D366;
+      width: 100%;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .whatsapp-btn:hover {
+      background: #20b859;
+    }
+
+    /* Footer */
+    footer {
+      background: #020105;
+      border-top: 1px solid rgba(255, 217, 102, 0.1);
+      padding: 2rem 1.5rem;
+      text-align: center;
+    }
+
+    .footer-social {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin: 1.5rem 0;
+    }
+
+    .footer-social a {
+      color: var(--text-muted);
+      font-size: 1.3rem;
+      transition: var(--transition);
+    }
+
+    .footer-social a:hover {
+      color: var(--gold);
+    }
+
+    /* Floating WhatsApp */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #25D366;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.8rem;
+      box-shadow: 0 5px 20px rgba(37, 211, 102, 0.4);
+      z-index: 99;
+      transition: var(--transition);
+      text-decoration: none;
+    }
+
+    .whatsapp-float:hover {
+      transform: scale(1.1);
+    }
+
+    /* Animations Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive Tablet & Desktop */
+    @media (min-width: 768px) {
+      nav {
+        padding: 1.2rem 3rem;
+      }
+      .nav-links {
+        display: flex;
+        gap: 2rem;
+        list-style: none;
+      }
+      .nav-links a {
+        text-decoration: none;
+        color: var(--text-muted);
+        font-weight: 500;
+        transition: var(--transition);
+      }
+      .nav-links a:hover {
+        color: var(--gold);
+      }
+      .menu-btn {
+        display: none;
+      }
+      .hero {
+        padding: 7rem 3rem 4rem;
+      }
+      .hero-stats {
+        gap: 2rem;
+      }
+      .about-grid {
+        flex-direction: row;
+        gap: 4rem;
+      }
+      .about-text, .about-image {
+        flex: 1;
+      }
+      .classes-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .reviews-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .gallery-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .contact-grid {
+        flex-direction: row;
+        gap: 2rem;
+      }
+      .contact-info, .contact-form {
+        flex: 1;
+      }
+      section {
+        padding: 5rem 3rem;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .classes-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .reviews-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .hero h1 {
+        font-size: 5rem;
+      }
+    }
   </style>
 </head>
 <body>
 
-  <div class="cursor" id="cursor"></div>
-  <div class="cursor-ring" id="cursorRing"></div>
-
-  <div class="mobile-menu" id="mobileMenu">
-    <button class="mobile-close" onclick="closeMobileMenu()" style="background:none; border:none; color:gold; font-size:2rem; position:absolute; top:20px; right:30px;">✕</button>
-    <a href="#about" onclick="closeMobileMenu()">About</a>
-    <a href="#classes" onclick="closeMobileMenu()">Classes</a>
-    <a href="#reviews" onclick="closeMobileMenu()">Reviews</a>
-    <a href="#gallery" onclick="closeMobileMenu()">Gallery</a>
-    <a href="#contact" onclick="closeMobileMenu()">Contact</a>
-  </div>
-
+  <!-- Navbar -->
   <nav id="navbar">
-    <div class="nav-logo">✦ LEGEND</div>
+    <div class="logo">LEGEND</div>
     <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#classes">Classes</a></li>
       <li><a href="#reviews">Reviews</a></li>
-      <li><a href="#gallery">Gallery</a></li>
-      <li><a href="#contact" class="nav-cta">Enroll Now</a></li>
+      <li><a href="#contact">Contact</a></li>
     </ul>
-    <div class="hamburger" onclick="openMobileMenu()"><span></span><span></span><span></span></div>
+    <button class="menu-btn" id="menuToggle"><i class="fas fa-bars"></i></button>
   </nav>
 
-  <!-- HERO SECTION -->
-  <section id="hero" class="section-full" style="padding:0;">
-    <div class="hero-bg"></div><div class="hero-grid"></div>
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="close-menu" id="closeMenu"><i class="fas fa-times"></i></button>
+    <a href="#home" onclick="closeMobileMenu()">Home</a>
+    <a href="#about" onclick="closeMobileMenu()">About</a>
+    <a href="#classes" onclick="closeMobileMenu()">Classes</a>
+    <a href="#reviews" onclick="closeMobileMenu()">Reviews</a>
+    <a href="#contact" onclick="closeMobileMenu()">Contact</a>
+    <a href="#contact" class="btn-primary" style="text-align:center; margin-top:1rem;" onclick="closeMobileMenu()">Enroll Now</a>
+  </div>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="hero-bg"></div>
     <div class="hero-content">
-      <div class="hero-left">
-        <div class="hero-tag">Thane's Premier Dance Studio · Est. 2019</div>
-        <h1 class="hero-title">Move<br>Like A<br><span style="color:var(--gold)">Legend</span></h1>
-        <p class="hero-desc">Thane's most celebrated dance academy — where passion meets precision. From hip-hop to Bollywood, we transform beginners into performers.</p>
-        <div class="hero-actions">
-          <a href="#contact" class="btn-primary">Start Your Journey</a>
-          <a href="#classes" class="btn-ghost" style="color: var(--text); text-decoration: none; border-bottom:1px solid rgba(255,215,0,0.4);">Explore Classes ↓</a>
-        </div>
+      <div class="hero-badge reveal">✨ THANE'S PREMIER DANCE STUDIO</div>
+      <h1 class="reveal">Move Like A<br><span>Legend</span></h1>
+      <p class="reveal">From hip-hop to Bollywood, we transform passion into performance. Thane's most awarded academy with 500+ successful dancers.</p>
+      <div class="reveal" style="display: flex; gap: 1rem; flex-wrap: wrap;">
+        <a href="#contact" class="btn-primary">Start Your Journey <i class="fas fa-arrow-right"></i></a>
+        <a href="#classes" class="btn-outline">Explore Classes</a>
       </div>
-      <div class="hero-visual">
-        <div class="hero-card">
-          <div class="hero-stat-grid" style="display:grid; grid-template-columns:1fr 1fr; gap:2px;">
-            <div class="stat-box"><div class="stat-num" data-count="580">0</div><div class="stat-label">Students Trained</div></div>
-            <div class="stat-box"><div class="stat-num" data-count="28">0</div><div class="stat-label">K+ Followers</div></div>
-            <div class="stat-box"><div class="stat-num" data-count="12">0</div><div class="stat-label">Dance Styles</div></div>
-            <div class="stat-box"><div class="stat-num" data-count="5">0</div><div class="stat-label">★ Google Rating</div></div>
-          </div>
-          <div class="hero-dance-styles" style="display:flex; flex-wrap:wrap; gap:10px; margin-top:20px;">
-            <span class="style-tag">Hip Hop</span><span class="style-tag">Bollywood</span><span class="style-tag">Freestyle</span>
-            <span class="style-tag">Contemporary</span><span class="style-tag">Salsa</span><span class="style-tag">Classical</span>
-          </div>
-        </div>
+      <div class="hero-stats reveal">
+        <div class="stat-item"><div class="stat-number" id="countStudents">500+</div><div class="stat-label">Students Trained</div></div>
+        <div class="stat-item"><div class="stat-number">28K+</div><div class="stat-label">Instagram Followers</div></div>
+        <div class="stat-item"><div class="stat-number">12+</div><div class="stat-label">Dance Styles</div></div>
       </div>
     </div>
   </section>
 
   <!-- Ticker -->
-  <div class="ticker"><div class="ticker-inner"><span class="ticker-item">✦ HIP HOP ✦</span><span class="ticker-item">✦ BOLLYWOOD ✦</span><span class="ticker-item">✦ FREESTYLE ✦</span><span class="ticker-item">✦ CONTEMPORARY ✦</span><span class="ticker-item">✦ SALSA ✦</span><span class="ticker-item">✦ CLASSICAL ✦</span><span class="ticker-item">✦ JAZZ ✦</span><span class="ticker-item">✦ TANGO ✦</span><span class="ticker-item">✦ HIP HOP ✦</span><span class="ticker-item">✦ BOLLYWOOD ✦</span><span class="ticker-item">✦ FREESTYLE ✦</span></div></div>
-
-  <!-- ABOUT -->
-  <section id="about">
-    <div class="section-tag" style="color:var(--gold); margin-bottom:20px;">Our Story</div>
-    <h2 class="section-title">We Don't Just<br><span style="color:var(--gold)">Teach Dance.</span><br>We Build Legends.</h2>
-    <div class="about-grid" style="display:grid; grid-template-columns:1fr 1.2fr; gap:80px; margin-top:60px;">
-      <div class="about-text">
-        <p>Located in the heart of Kopri, Thane East — opposite Mama Mami Lunch Home near Bharat High School — Legend Dance Academy has become one of Thane's most celebrated dance institutions.</p>
-        <div class="about-highlight" style="border-left:3px solid var(--gold); background:rgba(255,215,0,0.05); padding:24px; margin:30px 0;">"Legend Dance Academy is well-equipped with state-of-the-art facilities. The welcoming atmosphere makes learning fun and challenging."</div>
-        <p>Our expert instructors bring years of stage experience. We've trained dancers who have competed on Super Dancer Chapter 3, Dance Maharashtra Dance, and the Indian Hip Hop Dance Championship 🥇.</p>
-        <ul class="awards-list" style="list-style:none; margin-top:30px;"><li>🏆 Super Dancer Chapter 3 — National Finalist</li><li>🏆 Dance Maharashtra Dance — Award Winner</li><li>🥇 Indian Hip Hop Dance Championship — Gold Medalist</li><li>⭐ Listed in Top 3 Dance Schools in Thane</li></ul>
-      </div>
-      <div class="about-visual"><div class="about-image-frame" style="background:#161616; aspect-ratio:1/1; display:flex; align-items:center; justify-content:center;"><div style="font-size:12rem; opacity:0.2;">💃</div><div class="about-badge" style="position:absolute; bottom:-20px; right:-20px; background:var(--gold); color:#000; width:120px; height:120px; border-radius:50%; display:flex; flex-direction:column; align-items:center; justify-content:center;"><div class="about-badge-num" style="font-size:2.5rem;">#1</div><div>Thane's Best</div></div></div></div>
-    </div>
-  </section>
-
-  <!-- CLASSES -->
-  <div id="classes" class="section-full" style="background:#0e0e0e;">
-    <div class="inner" style="max-width:1400px; margin:0 auto; padding:100px 60px;">
-      <div class="classes-header" style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:60px;"><div><div class="section-tag">What We Offer</div><h2 class="section-title">Our Dance<br><span style="color:var(--gold)">Programs</span></h2></div><a href="#contact" class="btn-primary">Enroll Today</a></div>
-      <div class="classes-grid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(290px,1fr)); gap:2px;">
-        <div class="class-card" style="padding:40px;"><span class="class-icon">🎤</span><div class="class-name">Hip Hop & Freestyle</div><p class="class-desc">Raw, electric street styles: breaking, popping, locking.</p><span class="class-level">All Levels</span></div>
-        <div class="class-card" style="padding:40px;"><span class="class-icon">🎬</span><div class="class-name">Bollywood Dance</div><p class="class-desc">High-energy filmy grooves & wedding choreography.</p><span class="class-level">Beginner→Advanced</span></div>
-        <div class="class-card" style="padding:40px;"><span class="class-icon">🌊</span><div class="class-name">Contemporary</div><p class="class-desc">Lyrical storytelling & expressive movement.</p><span class="class-level">Int.-Advanced</span></div>
-        <div class="class-card" style="padding:40px;"><span class="class-icon">💃</span><div class="class-name">Salsa & Latin</div><p class="class-desc">Salsa, Samba, Tango — bring the heat to the floor.</p><span class="class-level">All Levels</span></div>
-        <div class="class-card" style="padding:40px;"><span class="class-icon">🏛️</span><div class="class-name">Classical & Ballet</div><p class="class-desc">Grace, discipline & timeless technique.</p><span class="class-level">All Levels</span></div>
-        <div class="class-card" style="padding:40px;"><span class="class-icon">🎭</span><div class="class-name">Choreography Pro</div><p class="class-desc">Competition prep & stage presence training.</p><span class="class-level">Advanced</span></div>
-      </div>
+  <div class="ticker-wrap">
+    <div class="ticker">
+      <span>🔥 HIP HOP</span> <span>💃 BOLLYWOOD</span> <span>🎧 FREESTYLE</span> <span>🌊 CONTEMPORARY</span> <span>🎵 SALSA</span> <span>🕉️ CLASSICAL</span> <span>✨ JAZZ</span>
+      <span>🔥 HIP HOP</span> <span>💃 BOLLYWOOD</span> <span>🎧 FREESTYLE</span> <span>🌊 CONTEMPORARY</span> <span>🎵 SALSA</span> <span>🕉️ CLASSICAL</span>
     </div>
   </div>
 
-  <!-- REVIEWS -->
-  <section id="reviews" style="padding:100px 60px;"><div class="section-tag">What Students Say</div><h2 class="section-title">Loved by the<br><span style="color:var(--gold)">Community</span></h2>
-    <div class="reviews-grid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(300px,1fr)); gap:2px; margin-top:50px;">
-      <div class="review-card" style="background:#161616; padding:36px;"><div class="review-quote" style="font-size:3rem;">"</div><p class="review-text">Legend Dance Academy is a dance enthusiast's dream! The skilled instructors make it a gem.</p><div class="review-author"><div class="review-avatar">R</div><div><div class="review-name">Riya M.</div><div class="review-stars">★★★★★</div></div></div></div>
-      <div class="review-card" style="background:#161616; padding:36px;"><div class="review-quote">"</div><p class="review-text">Supportive, talented teachers creating a fun atmosphere. Perfect mix of technique & choreography!</p><div class="review-author"><div class="review-avatar">A</div><div><div class="review-name">Aditya S.</div><div class="review-stars">★★★★★</div></div></div></div>
-      <div class="review-card" style="background:#161616; padding:36px;"><div class="review-quote">"</div><p class="review-text">Welcoming atmosphere, structured classes. I've improved significantly. Best decision ever.</p><div class="review-author"><div class="review-avatar">P</div><div><div class="review-name">Priya K.</div><div class="review-stars">★★★★★</div></div></div></div>
-      <div class="review-card" style="background:#161616; padding:36px;"><div class="review-quote">"</div><p class="review-text">Well-equipped, coaches genuinely push you. From beginner to performing on stage — life-changing!</p><div class="review-author"><div class="review-avatar">S</div><div><div class="review-name">Sneha T.</div><div class="review-stars">★★★★★</div></div></div></div>
+  <!-- About -->
+  <section id="about">
+    <span class="section-subtitle reveal">OUR STORY</span>
+    <h2 class="section-title reveal">We Don't Just <br><span style="color: var(--gold);">Teach Dance.</span> We Build Legends.</h2>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>Located in the heart of Kopri, Thane East — opposite Mama Mami Lunch Home, Legend Dance Academy has become one of Thane's most celebrated institutions.</p>
+        <p>Our expert instructors bring years of stage experience from national competitions. We've trained dancers who competed on <strong>Super Dancer Chapter 3</strong>, <strong>Dance Maharashtra Dance</strong>, and won Gold at the <strong>Indian Hip Hop Dance Championship</strong>.</p>
+        <ul class="awards-list">
+          <li><i class="fas fa-trophy"></i> Super Dancer Chapter 3 — National Finalist</li>
+          <li><i class="fas fa-medal"></i> Indian Hip Hop Championship — Gold Medalist</li>
+          <li><i class="fas fa-star"></i> Top 3 Dance Schools in Thane (ThreeBestRated)</li>
+        </ul>
+      </div>
+      <div class="about-image reveal">
+        <i class="fas fa-dragon"></i>
+        <p style="margin-top: 1rem; color: var(--gold);">#1 Dance Academy in Thane East</p>
+      </div>
     </div>
   </section>
 
-  <!-- GALLERY -->
-  <div id="gallery" class="section-full" style="background:#0a0a0a;"><div class="inner" style="padding:100px 60px;"><div class="section-tag">Our Studio</div><h2 class="section-title">Live The<br><span style="color:var(--gold)">Experience</span></h2>
-    <div class="gallery-grid" style="display:grid; grid-template-columns:repeat(12,1fr); gap:4px; margin-top:50px;">
-      <div class="gallery-item g1" style="grid-column:span 5; grid-row:span 2;"><div class="gallery-placeholder" style="height:100%; background:linear-gradient(145deg,#2a1f00,#0f0a00); display:flex; align-items:center; justify-content:center;"><span class="gallery-emoji" style="font-size:5rem;">🕺</span></div><div class="gallery-overlay"><span class="gallery-label">Hip Hop Session</span></div></div>
-      <div class="gallery-item g2" style="grid-column:span 4;"><div class="gallery-placeholder" style="height:100%; background:linear-gradient(145deg,#1f102a,#0a0015); display:flex; align-items:center; justify-content:center;"><span class="gallery-emoji" style="font-size:4rem;">💃</span></div><div class="gallery-overlay"><span class="gallery-label">Bollywood</span></div></div>
-      <div class="gallery-item g3" style="grid-column:span 3;"><div class="gallery-placeholder" style="height:100%; background:linear-gradient(145deg,#172a1f,#001a0a); display:flex; align-items:center; justify-content:center;"><span class="gallery-emoji">🏆</span></div><div class="gallery-overlay"><span class="gallery-label">Winners</span></div></div>
-      <div class="gallery-item g4" style="grid-column:span 4;"><div class="gallery-placeholder" style="background:#2a1000;"><span class="gallery-emoji">🎭</span></div><div class="gallery-overlay"><span class="gallery-label">Annual Fest</span></div></div>
-      <div class="gallery-item g5" style="grid-column:span 3;"><div class="gallery-placeholder" style="background:#121212;"><span class="gallery-emoji">👯</span></div><div class="gallery-overlay"><span class="gallery-label">Group Batch</span></div></div>
-      <div class="gallery-item g6" style="grid-column:span 5;"><div class="gallery-placeholder" style="background:#0a101a;"><span class="gallery-emoji">🌟</span></div><div class="gallery-overlay"><span class="gallery-label">Workshop</span></div></div>
-    </div>
-    <p style="color:var(--muted); text-align:center; margin-top:32px;">Follow <a href="https://www.instagram.com/legend_dance_academy_official/" target="_blank" style="color:var(--gold);">@legend_dance_academy_official</a> for reels & event highlights</p>
-  </div></div>
-
-  <!-- CONTACT + WHATSAPP INTEGRATION -->
-  <section id="contact" style="padding:100px 60px;">
-    <div class="section-tag">Find Us</div><h2 class="section-title">Come Dance<br><span style="color:var(--gold)">With Us</span></h2>
-    <div class="contact-grid" style="display:grid; grid-template-columns:1fr 1.2fr; gap:70px; margin-top:50px;">
-      <div><div class="contact-info"><h3 style="color:var(--gold);">Get In Touch</h3><div class="contact-item"><div class="contact-icon">📍</div><div><strong>Address</strong><span> Near Bharat High School, Opp. Mama Mami Lunch Home, Kopri, Thane East 400603</span></div></div>
-      <div class="contact-item"><div class="contact-icon">📸</div><div><strong>Instagram</strong><span><a href="https://www.instagram.com/legend_dance_academy_official/" target="_blank" style="color:var(--gold);">@legend_dance_academy_official</a></span></div></div>
-      <div class="contact-item"><div class="contact-icon">⏰</div><div><strong>Timings</strong><span>Mon–Sat: 7AM – 9PM | Sun: 10AM – 6PM</span></div></div>
-      </div>
-      <!-- ENQUIRY FORM WITH WHATSAPP BUTTON -->
-      <form id="contactForm" onsubmit="sendWhatsAppEnquiry(event)">
-        <h3 style="font-family:'Bebas Neue'; font-size:1.8rem;">Enroll Now</h3>
-        <div class="form-row" style="display:grid; grid-template-columns:1fr 1fr; gap:15px;"><div><label>Full Name</label><input type="text" id="name" placeholder="Your name" required></div><div><label>Phone</label><input type="tel" id="phone" placeholder="+91" required></div></div>
-        <div><label>Dance Style</label><select id="style"><option>Hip Hop & Freestyle</option><option>Bollywood Dance</option><option>Contemporary</option><option>Salsa & Latin</option></select></div>
-        <div><label>Message</label><textarea id="msg" placeholder="Tell us about your experience..."></textarea></div>
-        <button type="submit" class="btn-primary" style="background:#25D366; margin-top:20px; display:flex; gap:10px; align-items:center; justify-content:center;">💬 Send Enquiry via WhatsApp</button>
-        <div id="formSuccess" style="display:none; margin-top:15px; color:var(--gold);">✓ Redirecting to WhatsApp...</div>
-      </form>
-      </div>
-      <div class="map-embed" style="height:360px; background:#161616;"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3767.8!2d72.99!3d19.19!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7b8defc964407%3A0x6338eb5d4abcc2e2!2sLegend+Dance+Academy!5e0!3m2!1sen!2sin!4v1620000000000!5m2!1sen!2sin" width="100%" height="100%" style="filter: grayscale(0.2) invert(0.05); border:0;" allowfullscreen></iframe></div>
+  <!-- Classes -->
+  <section id="classes" style="background: var(--bg-secondary); border-radius: 40px; margin: 1rem 1rem;">
+    <span class="section-subtitle reveal">WHAT WE OFFER</span>
+    <h2 class="section-title reveal">Our Dance <span style="color: var(--gold);">Programs</span></h2>
+    <div class="classes-grid">
+      <div class="class-card reveal"><div class="class-icon">🎤</div><h3>Hip Hop & Freestyle</h3><p>Raw, electric street styles: breaking, popping, locking.</p><span class="class-level">All Levels</span></div>
+      <div class="class-card reveal"><div class="class-icon">🎬</div><h3>Bollywood Dance</h3><p>Filmy grooves, wedding choreography & high-energy moves.</p><span class="class-level">Beginner → Advanced</span></div>
+      <div class="class-card reveal"><div class="class-icon">🌊</div><h3>Contemporary</h3><p>Lyrical storytelling, fluid movement & expression.</p><span class="class-level">Intermediate+</span></div>
+      <div class="class-card reveal"><div class="class-icon">💃</div><h3>Salsa & Latin</h3><p>Salsa, Samba, Tango — bring the heat to the floor.</p><span class="class-level">All Levels</span></div>
+      <div class="class-card reveal"><div class="class-icon">🏛️</div><h3>Classical & Ballet</h3><p>Discipline, grace & timeless technique foundation.</p><span class="class-level">All Levels</span></div>
+      <div class="class-card reveal"><div class="class-icon">🎭</div><h3>Choreography Pro</h3><p>Competition prep, stage presence & performance.</p><span class="class-level">Advanced</span></div>
     </div>
   </section>
 
-  <footer style="background:#080808; padding:60px;"><div class="footer-inner" style="display:grid; grid-template-columns:repeat(4,1fr); gap:40px;"><div><div class="footer-logo" style="font-size:1.8rem; font-weight:bold;">LEGEND</div><p style="color:var(--muted);">Building legends, one dancer at a time. Thane's premier academy.</p></div><div><h4>Quick Links</h4><ul><li><a href="#about" style="color:var(--muted);">About</a></li><li><a href="#classes" style="color:var(--muted);">Classes</a></li><li><a href="#contact" style="color:var(--muted);">Contact</a></li></ul></div><div><h4>Styles</h4><ul><li>Hip Hop</li><li>Bollywood</li><li>Contemporary</li></ul></div><div><h4>Location</h4><p>Kopri, Thane East<br>Maharashtra 400603</p></div></div><div class="footer-bottom" style="text-align:center; margin-top:40px; border-top:1px solid rgba(255,215,0,0.1); padding-top:20px;"><p>© 2025 Legend Dance Academy — Move. Grow. Become a Legend.</p></div></footer>
+  <!-- Reviews -->
+  <section id="reviews">
+    <span class="section-subtitle reveal">TESTIMONIALS</span>
+    <h2 class="section-title reveal">Loved by the <span style="color: var(--gold);">Community</span></h2>
+    <div class="reviews-grid">
+      <div class="review-card reveal"><div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p class="review-text">"Legend Dance Academy is a dance enthusiast's dream! Skilled instructors, amazing community. Highly recommend!"</p><div class="reviewer"><div class="reviewer-avatar">R</div><div><strong>Riya M.</strong><br>⭐ 5.0</div></div></div>
+      <div class="review-card reveal"><div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p class="review-text">"The energy in every class is unmatched. My kids look forward to every session. Best decision we made!"</p><div class="reviewer"><div class="reviewer-avatar">M</div><div><strong>Meena R.</strong><br>⭐ 5.0</div></div></div>
+      <div class="review-card reveal"><div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p class="review-text">"I joined as a beginner and now I perform on stage. The coaches are incredibly supportive. Legend for life!"</p><div class="reviewer"><div class="reviewer-avatar">K</div><div><strong>Karan D.</strong><br>⭐ 5.0</div></div></div>
+    </div>
+  </section>
 
-  <a href="#" id="whatsappFloat" class="floating-cta" style="display:flex;"> Enquire Now</a>
+  <!-- Gallery Preview -->
+  <section style="background: var(--bg-secondary); border-radius: 40px; margin: 1rem 1rem;">
+    <span class="section-subtitle reveal">MOMENTS</span>
+    <h2 class="section-title reveal">Live The <span style="color: var(--gold);">Experience</span></h2>
+    <div class="gallery-grid">
+      <div class="gallery-item"><i class="fas fa-music"></i></div>
+      <div class="gallery-item"><i class="fas fa-users"></i></div>
+      <div class="gallery-item"><i class="fas fa-trophy"></i></div>
+      <div class="gallery-item"><i class="fas fa-drumstick-bite"></i></div>
+    </div>
+    <p style="text-align: center; margin-top: 1.5rem; color: var(--text-muted);">Follow us <a href="#" style="color: var(--gold);">@legend_dance_academy_official</a> for daily reels & updates</p>
+  </section>
+
+  <!-- Contact + WhatsApp Enquiry -->
+  <section id="contact">
+    <span class="section-subtitle reveal">GET IN TOUCH</span>
+    <h2 class="section-title reveal">Come Dance <span style="color: var(--gold);">With Us</span></h2>
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <div class="contact-item"><div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div><div><strong>Address</strong><br>Near Bharat High School, Opp. Mama Mami Lunch Home, Kopri, Thane East, Maharashtra 400603</div></div>
+        <div class="contact-item"><div class="contact-icon"><i class="fab fa-instagram"></i></div><div><strong>Instagram</strong><br>@legend_dance_academy_official</div></div>
+        <div class="contact-item"><div class="contact-icon"><i class="far fa-clock"></i></div><div><strong>Timings</strong><br>Mon–Sat: 7AM – 9PM | Sun: 10AM – 6PM</div></div>
+      </div>
+      <div class="contact-form reveal">
+        <h3 style="margin-bottom: 1.5rem; font-size: 1.8rem;">Enroll Now</h3>
+        <form id="enquiryForm">
+          <div class="form-group"><input type="text" id="name" placeholder="Full Name" required></div>
+          <div class="form-group"><input type="tel" id="phone" placeholder="Phone Number" required></div>
+          <div class="form-group"><select id="styleSelect"><option>Hip Hop</option><option>Bollywood</option><option>Contemporary</option><option>Salsa</option><option>Classical</option></select></div>
+          <div class="form-group"><textarea id="message" rows="3" placeholder="Your message..."></textarea></div>
+          <button type="submit" class="btn-primary whatsapp-btn"><i class="fab fa-whatsapp"></i> Send Enquiry via WhatsApp</button>
+          <div id="formStatus" style="margin-top: 1rem; font-size: 0.8rem; color: var(--gold); display: none;">✓ Redirecting to WhatsApp...</div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="logo" style="font-size: 1.8rem;">LEGEND DANCE ACADEMY</div>
+    <div class="footer-social">
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-youtube"></i></a>
+      <a href="#"><i class="fab fa-facebook"></i></a>
+    </div>
+    <p style="color: var(--text-muted); font-size: 0.8rem;">© 2025 Legend Dance Academy – Thane's Premier Dance Studio. All rights reserved.</p>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a href="#" class="whatsapp-float" id="whatsappFloatBtn"><i class="fab fa-whatsapp"></i></a>
 
   <script>
-    // Cursor effect
-    const cursor = document.getElementById('cursor'), ring = document.getElementById('cursorRing');
-    let mx=0, my=0, rx=0, ry=0;
-    document.addEventListener('mousemove', e=>{ mx=e.clientX; my=e.clientY; cursor.style.left=mx+'px'; cursor.style.top=my+'px'; });
-    function animRing(){ rx += (mx - rx)*0.12; ry += (my - ry)*0.12; ring.style.left=rx+'px'; ring.style.top=ry+'px'; requestAnimationFrame(animRing); } animRing();
-    document.querySelectorAll('a, button, .class-card').forEach(el=>{ el.addEventListener('mouseenter',()=>{ cursor.style.width='20px'; cursor.style.height='20px'; ring.style.width='56px'; ring.style.height='56px'; }); el.addEventListener('mouseleave',()=>{ cursor.style.width='12px'; cursor.style.height='12px'; ring.style.width='36px'; ring.style.height='36px'; }); });
+    // Mobile Menu
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const closeMenu = document.getElementById('closeMenu');
+    function openMobileMenu() { mobileMenu.classList.add('open'); }
+    function closeMobileMenuFn() { mobileMenu.classList.remove('open'); }
+    menuToggle?.addEventListener('click', openMobileMenu);
+    closeMenu?.addEventListener('click', closeMobileMenuFn);
+    window.closeMobileMenu = closeMobileMenuFn;
 
-    window.addEventListener('scroll', ()=> document.getElementById('navbar').classList.toggle('scrolled', window.scrollY>60));
+    // Navbar scroll effect
+    window.addEventListener('scroll', () => {
+      document.getElementById('navbar')?.classList.toggle('scrolled', window.scrollY > 50);
+    });
 
-    function openMobileMenu(){ document.getElementById('mobileMenu').classList.add('open'); }
-    function closeMobileMenu(){ document.getElementById('mobileMenu').classList.remove('open'); }
+    // Reveal Animation
+    const reveals = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => { if(entry.isIntersecting) entry.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => revealObserver.observe(el));
 
-    // counter
-    const counterObserver = new IntersectionObserver((entries)=>{ entries.forEach(e=>{ if(e.isIntersecting){ const el=e.target; const target=parseInt(el.getAttribute('data-count')); let val=0; const inc=target/30; const upd=()=>{ val+=inc; if(val>=target){ el.innerText=target+(target===5?'':'+'); return; } el.innerText=Math.floor(val)+(target===5?'':''); requestAnimationFrame(upd); }; upd(); counterObserver.unobserve(el); } }); }, {threshold:0.3});
-    document.querySelectorAll('[data-count]').forEach(el=>counterObserver.observe(el));
-
-    // WhatsApp integration for both form & floating button
-    const phoneNumber = "919820123456"; // REPLACE WITH ACTUAL WHATSAPP BUSINESS NUMBER (e.g., 919876543210)
-    function sendWhatsAppEnquiry(e) {
+    // WhatsApp Integration
+    const phoneNumber = "919820123456"; // ⚠️ Replace with actual WhatsApp business number (e.g., 919876543210)
+    const form = document.getElementById('enquiryForm');
+    const statusDiv = document.getElementById('formStatus');
+    form.addEventListener('submit', (e) => {
       e.preventDefault();
       const name = document.getElementById('name').value.trim();
       const phone = document.getElementById('phone').value.trim();
-      const style = document.getElementById('style').value;
-      const msg = document.getElementById('msg').value;
-      if(!name || !phone){
-        alert("Please enter your name and phone number.");
-        return;
-      }
-      let text = `*New Enquiry from Legend Dance Academy Website*%0A%0A*Name:* ${name}%0A*Phone:* ${phone}%0A*Interested Style:* ${style}%0A*Message:* ${msg || "No additional message"}%0A%0AThank you!`;
-      const waLink = `https://wa.me/${phoneNumber}?text=${text}`;
-      document.getElementById('formSuccess').style.display = 'block';
-      setTimeout(()=>{ window.open(waLink, '_blank'); document.getElementById('contactForm').reset(); setTimeout(()=>document.getElementById('formSuccess').style.display='none',4000); }, 500);
-    }
-
-    const floatBtn = document.getElementById('whatsappFloat');
-    floatBtn.addEventListener('click', (e)=>{
-      e.preventDefault();
-      const prefill = `Hello Legend Dance Academy! I'm interested in joining the classes. Can you share details?`;
-      window.open(`https://wa.me/${phoneNumber}?text=${encodeURIComponent(prefill)}`, '_blank');
+      const style = document.getElementById('styleSelect').value;
+      const msg = document.getElementById('message').value;
+      if(!name || !phone) { alert("Please enter your name and phone number"); return; }
+      const waText = `*New Enquiry from Website*%0A%0A*Name:* ${name}%0A*Phone:* ${phone}%0A*Interested Style:* ${style}%0A*Message:* ${msg || "No message"}%0A%0AThank you!`;
+      const waLink = `https://wa.me/${phoneNumber}?text=${waText}`;
+      statusDiv.style.display = 'block';
+      setTimeout(() => { window.open(waLink, '_blank'); form.reset(); setTimeout(() => statusDiv.style.display = 'none', 4000); }, 300);
     });
 
-    // Scroll reveal using intersection observer
-    const revealObs = new IntersectionObserver((entries)=> entries.forEach(e=> e.isIntersecting && e.target.classList.add('visible')), {threshold:0.1});
-    document.querySelectorAll('.reveal').forEach(el=> revealObs.observe(el));
-    document.querySelectorAll('.class-card, .review-card, .about-text, .contact-info').forEach(el=> el.classList.add('reveal'));
-    document.querySelectorAll('.class-card, .review-card').forEach(el=> revealObs.observe(el));
+    const floatBtn = document.getElementById('whatsappFloatBtn');
+    floatBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const defaultMsg = "Hello Legend Dance Academy! I'm interested in joining a dance class. Please share details.";
+      window.open(`https://wa.me/${phoneNumber}?text=${encodeURIComponent(defaultMsg)}`, '_blank');
+    });
+
+    // counter animation (students)
+    const counterElement = document.getElementById('countStudents');
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          let count = 0;
+          const target = 568;
+          const interval = setInterval(() => {
+            count += 12;
+            if(count >= target) { counterElement.innerText = target + "+"; clearInterval(interval); }
+            else counterElement.innerText = count + "+";
+          }, 20);
+          counterObserver.unobserve(counterElement);
+        }
+      });
+    }, { threshold: 0.5 });
+    if(counterElement) counterObserver.observe(counterElement);
   </script>
 </body>
 </html>
